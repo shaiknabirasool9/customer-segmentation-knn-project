@@ -1,8 +1,12 @@
 import joblib
 import pandas as pd
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+MODEL_DIR = PROJECT_ROOT / "models"
 # Load model
-model = joblib.load("knn_customer_model.pkl")
-scaler = joblib.load("scaler.pkl")
+model = joblib.load(MODEL_DIR / "knn_customer_model.pkl")
+scaler = joblib.load(MODEL_DIR / "scaler.pkl")
 # New customer
 customer = pd.DataFrame(
 [

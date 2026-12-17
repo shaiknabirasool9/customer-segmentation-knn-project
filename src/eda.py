@@ -1,7 +1,11 @@
 import pandas as pd
 import matplotlib.pyplot as plt
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DATA_PATH = PROJECT_ROOT / "data" / "customer_segmentation_knn_dataset.csv"
 # Load dataset
-df = pd.read_csv("customer_segmentation_knn_dataset.csv")
+df = pd.read_csv(DATA_PATH)
 # Check data
 print(df.head())
 print(df.info())

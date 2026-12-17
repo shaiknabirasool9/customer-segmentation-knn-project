@@ -4,9 +4,14 @@ from sklearn.preprocessing import LabelEncoder, StandardScaler
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
 import joblib
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DATA_PATH = PROJECT_ROOT / "data" / "customer_segmentation_knn_dataset.csv"
+MODEL_DIR = PROJECT_ROOT / "models"
 
 def main():
-    df = pd.read_csv("customer_segmentation_knn_dataset.csv")
+    df = pd.read_csv(DATA_PATH)
     encoder = LabelEncoder()
     df["Gender"] = encoder.fit_transform(df["Gender"])
     X = df[["Gender", "Age", "Annual_Income", "Spending_Score"]]
@@ -25,9 +30,10 @@ def main():
     print("\nConfusion Matrix:\n", confusion_matrix(y_test, y_pred))
     print("\nClassification Report:\n", classification_report(y_test, y_pred))
 
-    joblib.dump(model, "knn_customer_model.pkl")
-    joblib.dump(scaler, "scaler.pkl")
-    joblib.dump(encoder, "gender_encoder.pkl")
+    MODEL_DIR.mkdir(parents=True, exist_ok=True)
+    joblib.dump(model, MODEL_DIR / "knn_customer_model.pkl")
+    joblib.dump(scaler, MODEL_DIR / "scaler.pkl")
+    joblib.dump(encoder, MODEL_DIR / "gender_encoder.pkl")
 
     print("Model, scaler, and encoder saved.")
 if __name__ == "__main__":
